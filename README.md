@@ -1,4 +1,8 @@
-# Meow Flipper
+<p align="center"><img src="docs/logo.png" width="140" alt="Meow Flipper logo"></p>
+
+<h1 align="center">Meow Flipper</h1>
+
+<p align="center"><img src="docs/screenshot.png" width="760" alt="Meow Flipper design mockup"></p>
 
 A free, open source reverse reverb maker for Linux (VST3), part of the Studio 87 cat-themed plugin suite.
 
@@ -20,7 +24,7 @@ Design stage. The approved mockup is in `docs/mockups/`; the real plugin window 
 
 ## Try the mockup
 
-Open `docs/mockups/MeowFlipper_mockup_v4.14.html` in a browser. It is a design mockup with a built-in test sound.
+Open `docs/mockups/MeowFlipper_mockup_v5.0.html` in a browser. It is a design mockup with a built-in test sound.
 
 ## Licence
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meow Flipper, Studio 87 design mockup v4.14</title>
+<title>Meow Flipper, Studio 87 design mockup v5.0</title>
 <style>
 :root{
   --ground:#0b0b0d;--panel:#15161a;--panel2:#1c1d22;--line:#2b2d34;--display:#06080a;--grid:#1b2523;
@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;background:#050507;color:var(--text);font-family:
 header{height:40px;display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 12px;flex:none}
 .logo{width:30px;height:30px;flex:none}
 .brand{display:flex;flex-direction:column;line-height:1}
-.brand b{font-size:15px;letter-spacing:.06em;font-weight:700}
+.brand b{font-size:15px;letter-spacing:.06em;font-weight:700;background:linear-gradient(90deg,#FF7BB1,#CD92FE 55%,#02EBBA);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand i{font-style:normal;font-size:10px;color:var(--dim);letter-spacing:.2em}
 .sp{flex:1}
 .pm{display:flex;align-items:center;gap:5px}
@@ -180,7 +180,7 @@ footer .z .btn{padding:0 6px;font-size:13px;font-family:var(--fm);text-transform
   <div class="cheek" id="cheekL" title=""></div><div class="cheek" id="cheekR"></div>
   <div id="ui">
     <header>
-      <svg class="logo" viewBox="0 0 64 64" aria-label="cat"><circle cx="32" cy="32" r="31" fill="#1B0264"/><path d="M12 24 L17 8 L29 17 Q32 16.5 35 17 L47 8 L52 24 Q56 31 52 40 Q47 54 32 54 Q17 54 12 40 Q8 31 12 24Z" fill="#FF7BB1"/><ellipse cx="24" cy="31" rx="3" ry="4.2" fill="#1B0264"/><ellipse cx="40" cy="31" rx="3" ry="4.2" fill="#1B0264"/><path d="M29.5 38 L34.5 38 L32 41.5Z" fill="#FF1383"/><path d="M32 41.5 Q29 46 26 44 M32 41.5 Q35 46 38 44" stroke="#1B0264" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 38 L24 39 M14 43 L24 41 M50 38 L40 39 M50 43 L40 41" stroke="#FBBDD0" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <svg class="logo" viewBox="0 0 64 64" aria-label="Meow Flipper cat"><circle cx="32" cy="32" r="31.5" fill="#1B0264"/><rect x="3.0" y="29.5" width="2.8" height="5" rx="1.7" fill="#02EBBA" opacity="0.55"/><rect x="7.2" y="27.5" width="2.8" height="9" rx="1.7" fill="#02EBBA" opacity="0.64"/><rect x="11.4" y="24.5" width="2.8" height="15" rx="1.7" fill="#02EBBA" opacity="0.73"/><rect x="15.6" y="21.0" width="2.8" height="22" rx="1.7" fill="#02EBBA" opacity="0.82"/><rect x="19.8" y="17.0" width="2.8" height="30" rx="1.7" fill="#02EBBA" opacity="0.91"/><g transform="translate(40.5 33) scale(.68) translate(-32 -32)"><path d="M12 24 L17 8 L29 17 Q32 16.5 35 17 L47 8 L52 24 Q56 31 52 40 Q47 54 32 54 Q17 54 12 40 Q8 31 12 24Z" fill="#FF7BB1"/><ellipse cx="24" cy="31" rx="3" ry="4.2" fill="#1B0264"/><ellipse cx="40" cy="31" rx="3" ry="4.2" fill="#1B0264"/><path d="M29.5 38 L34.5 38 L32 41.5Z" fill="#FF1383"/><path d="M32 41.5 Q29 46 26 44 M32 41.5 Q35 46 38 44" stroke="#1B0264" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 38 L24 39 M14 43 L24 41 M50 38 L40 39 M50 43 L40 41" stroke="#FBBDD0" stroke-width="1.3" stroke-linecap="round"/></g></svg>
       <div class="brand"><b id="prod">MEOW FLIPPER</b><i>STUDIO 87</i></div>
       <div class="sp"></div>
       <div class="pm" data-tip="Presets. Prev and next step through the list. Double click the name to rename. Save keeps your own copy; factory presets are never overwritten.">
@@ -208,7 +208,7 @@ footer .z .btn{padding:0 6px;font-size:13px;font-family:var(--fm);text-transform
       <div id="meters" data-tip="Input and output level in dB. Blue is safe, purple is the warning zone, pink is clipping."><canvas id="mc"></canvas></div>
     </div>
     <div id="bottom"></div>
-    <footer><span>Studio 87 &middot; Meow Flipper v4.14 design mockup</span><span class="sp"></span><span class="z"><button class="btn" id="zm">-</button> <button class="btn" id="zp">+</button> <button class="btn" id="zf">100%</button></span><span id="szr">1120 x 610</span></footer>
+    <footer><span>Studio 87 &middot; Meow Flipper v5.0 design mockup</span><span class="sp"></span><span class="z"><button class="btn" id="zm">-</button> <button class="btn" id="zp">+</button> <button class="btn" id="zf">100%</button></span><span id="szr">1120 x 610</span></footer>
   </div>
 </div>
 </div></div>
@@ -218,7 +218,7 @@ footer .z .btn{padding:0 6px;font-size:13px;font-family:var(--fm);text-transform
 <input type="file" id="impIn" accept=".json,application/json" style="display:none">
 <script>
 "use strict";
-const PRODUCT="Meow Flipper", VER="v4.14";
+const PRODUCT="Meow Flipper", VER="v5.0";
 const DW=1120, DH=610;
 let fs=44100;
 const $=s=>document.querySelector(s);
@@ -785,13 +785,19 @@ function drawWave(canvas,mono,N,off,color,opts){
   const hx=ML+(opts.hit/tot)*pw;
   if(opts.shade){g.fillStyle="rgba(205,146,254,0.07)";g.fillRect(ML,PT,hx-ML,ph)}
   if(mono){
-    g.fillStyle=color;const spp=N/pw;
-    for(let x=0;x<pw;x++){
-      const s0=Math.floor(x*spp),s1=Math.min(N,Math.floor((x+1)*spp)+1);let m=0;
-      for(let i=s0;i<s1;i++){const v=mono[i];if(v>m)m=v}
-      const hgt=Math.min(1,m)*hh;if(hgt>0.4)g.fillRect(ML+x,mid-hgt,1,Math.max(1,hgt*2));
-    }
+    const spp=N/pw,pk=[],rm=[];
+    for(let x=0;x<pw;x++){const s0=Math.floor(x*spp),s1=Math.min(N,Math.floor((x+1)*spp)+1);let m=0,q=0;
+      for(let i=s0;i<s1;i++){const v=mono[i];if(v>m)m=v;q+=v*v}
+      pk.push(Math.min(1,m)*hh);rm.push(Math.min(1,Math.sqrt(q/Math.max(1,s1-s0)))*hh)}
+    const hxp=hx-ML;g.save();g.fillStyle=color;g.strokeStyle=color;g.lineWidth=1;
+    const fade=x=>opts.shade&&x<hxp?0.55+0.45*Math.pow(x/Math.max(1,hxp),0.8):1;   // the swell brightens as it builds into the hit
+    for(let x=0;x<pw;x++){const al=fade(x);
+      if(pk[x]>0.4){g.globalAlpha=0.30*al;g.fillRect(ML+x,mid-pk[x],1,Math.max(1,pk[x]*2))}
+      if(rm[x]>0.4){g.globalAlpha=0.62*al;g.fillRect(ML+x,mid-rm[x],1,Math.max(1,rm[x]*2))}}
+    for(const sg of[-1,1]){g.beginPath();let on=false;for(let x=0;x<pw;x++){if(pk[x]<=0.4){on=false;continue}const y=mid+sg*pk[x];on?g.lineTo(ML+x,y):g.moveTo(ML+x,y);on=true}g.globalAlpha=0.95;g.stroke()}
+    g.restore()
   }
+  {const gl=g.createLinearGradient(hx-12,0,hx+12,0);gl.addColorStop(0,"rgba(255,166,0,0)");gl.addColorStop(.5,"rgba(255,166,0,0.16)");gl.addColorStop(1,"rgba(255,166,0,0)");g.fillStyle=gl;g.fillRect(hx-12,PT,24,ph)}
   g.setLineDash([5,4]);g.strokeStyle=css("--a4");g.beginPath();g.moveTo(hx+.5,PT);g.lineTo(hx+.5,PT+ph);g.stroke();g.setLineDash([]);
   g.fillStyle=css("--a4");g.font="10px "+css("--fm");const lw=g.measureText(opts.label).width;g.textAlign=hx+6+lw>W-10?"right":"left";g.fillText(opts.label,hx+6+lw>W-10?hx-6:hx+6,PT+9);
   return{ML,pw,tot,y0:PT,y1:PT+ph};
