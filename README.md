@@ -24,7 +24,7 @@ Design stage. The approved mockup is in `docs/mockups/`; the real plugin window 
 
 ## Try the mockup
 
-Open `docs/mockups/MeowFlipper_mockup_v5.0.html` in a browser. It is a design mockup with a built-in test sound.
+Open `docs/mockups/MeowFlipper_mockup_v5.2.html` in a browser. It is a design mockup with a built-in test sound.
 
 ## Licence
 
