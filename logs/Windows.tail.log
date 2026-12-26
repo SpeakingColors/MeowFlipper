@@ -16,7 +16,7 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (115.2s)
+-- Configuring done (117.5s)
 -- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -29,9 +29,9 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
-  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
-  Building VST3 manifest helper for MeowFlipper
   Generating MeowFlipper_artefacts/JuceLibraryCode/MeowFlipper_resources.rc
+  Building VST3 manifest helper for MeowFlipper
+  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   window_test_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\window_test_rc_lib.dir\Release\window_test_rc_lib.lib
@@ -148,8 +148,6 @@ D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,567): error C2660: 'juce::FileCho
       D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,567):
       while trying to match the argument list '(int)'
   
-D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(145,161): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(158,144): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
 D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,305): error C2440: '<function-style-cast>': cannot convert from 'const FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e> *' to 'juce::Component::SafePointer<FlipBody>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
       D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,305):
       'juce::Component::SafePointer<FlipBody>::SafePointer': no overloaded function could convert all the argument types
@@ -187,6 +185,8 @@ D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,29): error C2512: 'FlipBody::{cto
           D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,29):
           'FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e>::()::<lambda_b1456e5d076fad76b1e10ee914dbfe7d>::s': private and protected members cannot be initialized without a constructor
   
+D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(145,161): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(158,144): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
   juce_gui_basics.cpp
   juce_gui_basics_2.cpp
 D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basics.cpp(61): warning : This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
