@@ -1,9 +1,9 @@
 build/
-cmake-build-*/
 *.o
-*.so
-*.pyc
-__pycache__/
 .DS_Store
-.vscode/
-.idea/
+__pycache__/
+*.pyc
+*.png
+!docs/**/*.png
+!packaging/icon/*.png
+build-setup/

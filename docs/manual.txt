@@ -1,0 +1,51 @@
+# What it is
+
+Meow Flipper makes reverse reverbs. Give it a sound, and it builds the swell that rushes up and lands exactly on that sound. Then you drag the result into your song.
+
+It is free and open source, made by Studio 87. It collects nothing and works fully offline.
+
+# Quick start
+
+- Put it on a track. Drop a sound file on the window, or press Load.
+- Or press Capture and play your song: it records the track from the first sound until a short silence, up to 10 seconds.
+- Press Play to hear the result. Turn Tail for a longer or shorter rush.
+- Drag the lower waveform onto a track in your DAW, or press Save wav.
+- Put the wav so that the yellow hit line falls on the beat. With Sync on and 1 bar, that means: start the wav exactly 1 bar before the hit.
+
+# Timing
+
+- Sync off: Tail sets the swell in seconds.
+- Sync on (note button in Timing and mix): Length replaces Tail and locks the swell to your song, from 1/8 to 4 bars. The displays show beats, counted from the hit.
+- Gap: a short silence just before the hit makes it stand out.
+- Swell: negative rises early and full, positive rises late and sharp.
+
+# Reverb, echo and color
+
+- Hall is big and smooth. Plate is dense and bright. Room is short and punchy. Lexicat Hall drifts slowly in the 80s digital style. Shimmer adds a rising octave sparkle.
+- Echo: Digital, Tape, Ping-pong or Analog. Its note button locks the time to your song. Mix at 0 % is off.
+- Color: Drive, Trans and Fuzz. The level is matched, so more is not just louder.
+- The VERB, ECHO, COLOR chips show the order. Click for the next order, right click to go back. Effects before the reverb change the hit and the swell; effects after it work on both together.
+
+# EQ
+
+- The menu next to EQ picks what it shapes: Both, Wet only (the swell) or Dry only (the hit).
+- Click the small curve, or EQ above the lower display, for the big view. Drag the dots; scroll on a dot for Q or slope.
+- The power button switches a band off to compare. S lets you hear only that range. A soloed band is not in the wav you drag out.
+
+# Pitch
+
+- Open Pitch above the lower display. The line is the pitch over time. Drag the points, double click to add or remove one.
+- A line that climbs from -1 oct to 0 just before the hit is the classic riser.
+- The Pitch knob moves the whole line, up to 3 octaves. The timing never changes.
+
+# Good to know
+
+- Your track passes through untouched. Meow Flipper only adds sound while its own Play is on.
+- Your sound is saved inside your project, so it is there when you open it again.
+- Wavs you drag out are kept in the folder Studio 87/Meow Flipper/renders of your settings folder, because your song uses them from there. Right click the waveform to open it. A file is never overwritten.
+- Peaks close to 0 dB are rounded off softly, so the wav never clips. If the peak reads close to 0 dB, turn Out down.
+- Double click a knob to reset it, hold Shift for fine steps, double click a wood side for the 100 % window size.
+
+# Presets
+
+Factory presets are starting points, each with a built-in sound to try. When you have loaded your own sound, changing preset keeps it. Save makes your own copy. Your presets are small files in the folder Studio 87/Meow Flipper/presets of your settings folder. The version number is in the header, under the name.
