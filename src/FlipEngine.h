@@ -147,7 +147,7 @@ inline Buf pitchShift(const Buf& x, const Params& p, double fs)
         fft(c); for (int k = 0; k < F; ++k) { z[(size_t) (b + k)] += c[(size_t) k].real() / F * w[(size_t) k]; ws[(size_t) (b + k)] += w[(size_t) k] * w[(size_t) k]; }
     }
     for (size_t i = 0; i < z.size(); ++i) z[i] = ws[i] > .05 ? z[i] / ws[i] : 0;
-    Buf y((size_t) N); size_t m = 0; constexpr int R = 12, TB = 256;      // windowed sinc read; its cutoff follows the ratio, so shifting up does not fold back
+    Buf y((size_t) N); size_t m = 0; static constexpr int R = 12, TB = 256;      // windowed sinc read; its cutoff follows the ratio, so shifting up does not fold back
     static const std::vector<double> tab = [] { std::vector<double> t((size_t) (R * TB + 2)); for (int i = 0; i <= R * TB; ++i) { const double d = (double) i / TB; t[(size_t) i] = (i == 0 ? 1 : std::sin(kPi * d) / (kPi * d)) * (.5 + .5 * std::cos(kPi * d / R)); } return t; }();
     for (int j = 0; j < N; ++j)
     {

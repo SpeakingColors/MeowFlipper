@@ -9,6 +9,7 @@ public:
     bool isInterestedInFileDrag(const juce::StringArray&) override { return ! draggingOut; } void fileDragEnter(const juce::StringArray&, int, int) override { top->dropping = true; top->repaint(); } void fileDragExit(const juce::StringArray&) override { top->dropping = false; top->repaint(); } void filesDropped(const juce::StringArray&, int, int) override;
     void setView(int);
 private:
+    juce::Component::SafePointer<FlipBody> safe() { return { this }; }
     void timerCallback() override; void load(const juce::File&); void saveWav(); void layoutAll(); void toggle(const char* id); juce::RangedAudioParameter& par(const String& id) { return *p.apvts.getParameter(id); }
     template <class T> T* own(T* c) { parts.add(c); addAndMakeVisible(c); return c; } kit::Mini* knob(const char* id); kit::Drop* drop(const char* id); IconBtn* sw(const char* id, IconBtn::Icon);
     struct Text { juce::Rectangle<int> r; String t; int kind; }; std::vector<Text> texts; std::vector<juce::Rectangle<int>> boxes, rules;
