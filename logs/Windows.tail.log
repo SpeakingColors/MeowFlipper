@@ -16,7 +16,7 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (117.5s)
+-- Configuring done (151.2s)
 -- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -29,20 +29,20 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
+  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
   Generating MeowFlipper_artefacts/JuceLibraryCode/MeowFlipper_resources.rc
   Building VST3 manifest helper for MeowFlipper
-  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
-  window_test_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\window_test_rc_lib.dir\Release\window_test_rc_lib.lib
   MeowFlipper_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_rc_lib.dir\Release\MeowFlipper_rc_lib.lib
+  window_test_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\window_test_rc_lib.dir\Release\window_test_rc_lib.lib
   -- The CXX compiler identification is MSVC 19.52.37032.0
   -- Detecting CXX compiler ABI info
   -- Detecting CXX compiler ABI info - done
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (1.8s)
+  -- Configuring done (2.3s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/MeowFlipper/MeowFlipper/build/vst3_helpers/MeowFlipper
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -83,114 +83,146 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   Editor.cpp
   juce_audio_processors.cpp
   juce_gui_extra.cpp
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,81): error C3493: 'R' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Editor.cpp')
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,85): error C3493: 'TB' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Editor.cpp')
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,42): error C2440: 'initializing': cannot convert from 'int' to 'std::vector<double,std::allocator<double>>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Editor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,42):
-      Constructor for class 'std::vector<double,std::allocator<double>>' is declared 'explicit'
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,81): error C3493: 'R' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Processor.cpp')
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,85): error C3493: 'TB' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Processor.cpp')
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,42): error C2440: 'initializing': cannot convert from 'int' to 'std::vector<double,std::allocator<double>>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Processor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(151,42):
-      Constructor for class 'std::vector<double,std::allocator<double>>' is declared 'explicit'
-  
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,705): error C2440: '<function-style-cast>': cannot convert from 'const FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5> *' to 'juce::Component::SafePointer<FlipBody>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-      D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,705):
-      'juce::Component::SafePointer<FlipBody>::SafePointer': no overloaded function could convert all the argument types
-          D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\components\juce_Component.h(2404,9):
-          could be 'juce::Component::SafePointer<FlipBody>::SafePointer(const juce::Component::SafePointer<FlipBody> &) noexcept'
-              D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,705):
-              'juce::Component::SafePointer<FlipBody>::SafePointer(const juce::Component::SafePointer<FlipBody> &) noexcept': cannot convert argument 1 from 'const FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5> *' to 'const juce::Component::SafePointer<FlipBody> &'
-                  D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,706):
-                  Reason: cannot convert from 'const FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5> *' to 'const juce::Component::SafePointer<FlipBody>'
-          D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\components\juce_Component.h(2401,9):
-          or       'juce::Component::SafePointer<FlipBody>::SafePointer(ComponentType *)'
-          with
-          [
-              ComponentType=FlipBody
-          ]
-              D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,705):
-              'juce::Component::SafePointer<FlipBody>::SafePointer(ComponentType *)': cannot convert argument 1 from 'const FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5> *' to 'ComponentType *'
-          with
-          [
-              ComponentType=FlipBody
-          ]
-                  D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,706):
-                  Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
-          D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,705):
-          while trying to match the argument list '(const FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5> *)'
-  
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,684): error C2119: 's': the type for 'auto' cannot be deduced from an empty initializer [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,376): error C2439: 'FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5>::()::<lambda_79f0e6ff251e05d40610ecff1c5f7cc6>::s': member could not be initialized [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-      D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,376):
-      see declaration of 'FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5>::()::<lambda_79f0e6ff251e05d40610ecff1c5f7cc6>::s'
-  
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,376): error C2512: 'FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5>::()::<lambda_79f0e6ff251e05d40610ecff1c5f7cc6>': no appropriate default constructor available [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-      D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,376):
-      Invalid aggregate initialization
-          D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,376):
-          'FlipBody::{ctor}::<lambda_2553b31daf29a3187af7ab1aa67a84d5>::()::<lambda_79f0e6ff251e05d40610ecff1c5f7cc6>::s': private and protected members cannot be initialized without a constructor
-  
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,567): error C2660: 'juce::FileChooser::launchAsync': function does not take 1 arguments [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-      D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\filebrowser\juce_FileChooser.h(216,10):
-      see declaration of 'juce::FileChooser::launchAsync'
-      D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(35,567):
-      while trying to match the argument list '(int)'
-  
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,305): error C2440: '<function-style-cast>': cannot convert from 'const FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e> *' to 'juce::Component::SafePointer<FlipBody>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-      D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,305):
-      'juce::Component::SafePointer<FlipBody>::SafePointer': no overloaded function could convert all the argument types
-          D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\components\juce_Component.h(2404,9):
-          could be 'juce::Component::SafePointer<FlipBody>::SafePointer(const juce::Component::SafePointer<FlipBody> &) noexcept'
-              D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,305):
-              'juce::Component::SafePointer<FlipBody>::SafePointer(const juce::Component::SafePointer<FlipBody> &) noexcept': cannot convert argument 1 from 'const FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e> *' to 'const juce::Component::SafePointer<FlipBody> &'
-                  D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,306):
-                  Reason: cannot convert from 'const FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e> *' to 'const juce::Component::SafePointer<FlipBody>'
-          D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\components\juce_Component.h(2401,9):
-          or       'juce::Component::SafePointer<FlipBody>::SafePointer(ComponentType *)'
-          with
-          [
-              ComponentType=FlipBody
-          ]
-              D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,305):
-              'juce::Component::SafePointer<FlipBody>::SafePointer(ComponentType *)': cannot convert argument 1 from 'const FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e> *' to 'ComponentType *'
-          with
-          [
-              ComponentType=FlipBody
-          ]
-                  D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,306):
-                  Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
-          D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,305):
-          while trying to match the argument list '(const FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e> *)'
-  
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,284): error C2119: 's': the type for 'auto' cannot be deduced from an empty initializer [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,29): error C2439: 'FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e>::()::<lambda_b1456e5d076fad76b1e10ee914dbfe7d>::s': member could not be initialized [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-      D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,29):
-      see declaration of 'FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e>::()::<lambda_b1456e5d076fad76b1e10ee914dbfe7d>::s'
-  
-D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,29): error C2512: 'FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e>::()::<lambda_b1456e5d076fad76b1e10ee914dbfe7d>': no appropriate default constructor available [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-      D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,29):
-      Invalid aggregate initialization
-          D:\a\MeowFlipper\MeowFlipper\src\Editor.cpp(39,29):
-          'FlipBody::{ctor}::<lambda_b7414b15ad9e24a17668930caf2b0f5e>::()::<lambda_b1456e5d076fad76b1e10ee914dbfe7d>::s': private and protected members cannot be initialized without a constructor
-  
 D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(145,161): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
 D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(158,144): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112): error C3493: 'TL' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Processor.cpp')
+      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112):
+      the template instantiation context (the oldest one first) is
+          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(118,25):
+          see reference to function template instantiation or specialization 'void mf::oversampled<4>(mf::Buf &,const std::function<void (double *,int)> &)' being compiled
+  
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,320): error C3493: 'H' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Processor.cpp')
+  
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,321>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Processor.cpp')
+      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+      'std::array<double,321>::array': no overloaded function could convert all the argument types
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          could be 'std::array<double,321>::array(std::array<double,321> &&)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,321>::array(std::array<double,321> &&)': cannot convert argument 1 from 'int' to 'std::array<double,321> &&'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'std::array<double,321>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          or       'std::array<double,321>::array(const std::array<double,321> &)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,321>::array(const std::array<double,321> &)': cannot convert argument 1 from 'int' to 'const std::array<double,321> &'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'const std::array<double,321>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+          while trying to match the argument list '(int)'
+  
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112): error C3493: 'TL' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Editor.cpp')
+      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112):
+      the template instantiation context (the oldest one first) is
+          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(118,25):
+          see reference to function template instantiation or specialization 'void mf::oversampled<4>(mf::Buf &,const std::function<void (double *,int)> &)' being compiled
+  
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,641>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Processor.cpp')
+      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+      'std::array<double,641>::array': no overloaded function could convert all the argument types
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          could be 'std::array<double,641>::array(std::array<double,641> &&)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,641>::array(std::array<double,641> &&)': cannot convert argument 1 from 'int' to 'std::array<double,641> &&'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'std::array<double,641>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          or       'std::array<double,641>::array(const std::array<double,641> &)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,641>::array(const std::array<double,641> &)': cannot convert argument 1 from 'int' to 'const std::array<double,641> &'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'const std::array<double,641>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+          while trying to match the argument list '(int)'
+  
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,320): error C3493: 'H' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Editor.cpp')
+  
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,321>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Editor.cpp')
+      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+      'std::array<double,321>::array': no overloaded function could convert all the argument types
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          could be 'std::array<double,321>::array(std::array<double,321> &&)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,321>::array(std::array<double,321> &&)': cannot convert argument 1 from 'int' to 'std::array<double,321> &&'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'std::array<double,321>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          or       'std::array<double,321>::array(const std::array<double,321> &)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,321>::array(const std::array<double,321> &)': cannot convert argument 1 from 'int' to 'const std::array<double,321> &'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'const std::array<double,321>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+          while trying to match the argument list '(int)'
+  
+D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,641>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Editor.cpp')
+      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+      'std::array<double,641>::array': no overloaded function could convert all the argument types
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          could be 'std::array<double,641>::array(std::array<double,641> &&)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,641>::array(std::array<double,641> &&)': cannot convert argument 1 from 'int' to 'std::array<double,641> &&'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'std::array<double,641>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
+          or       'std::array<double,641>::array(const std::array<double,641> &)'
+              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+              'std::array<double,641>::array(const std::array<double,641> &)': cannot convert argument 1 from 'int' to 'const std::array<double,641> &'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Reason: cannot convert from 'int' to 'const std::array<double,641>'
+                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
+                  Conversion requires a second user-defined-conversion operator or constructor
+          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
+          while trying to match the argument list '(int)'
+  
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty=int [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         and [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:             _Ty2=float [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         ] [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
+  (compiling source file '../src/Processor.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54):
+      the template instantiation context (the oldest one first) is
+          D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(26,66):
+          see reference to function template instantiation or specialization 'std::pair<const juce::String,float>::pair<const char(&)[5],int,0>(_Other1,_Other2 &&) noexcept(false)' being compiled
+          with
+          [
+              _Other1=const char (&)[5],
+              _Other2=int
+          ]
+              D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(26,5):
+              see the first reference to 'std::pair<const juce::String,float>::pair' in 'factory'
+  
   juce_gui_basics.cpp
   juce_gui_basics_2.cpp
-D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basics.cpp(61): warning : This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
   juce_gui_basics_3.cpp
+D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basics.cpp(61): warning : This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
   juce_gui_basics_4.cpp
   juce_gui_basics_5.cpp
   juce_graphics.cpp
