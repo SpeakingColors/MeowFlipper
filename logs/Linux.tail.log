@@ -1,3 +1,35 @@
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In static member function ‘static bool FlipProcessor::validEnv(const std::vector<mf::Point>&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:53:114: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   53 | bool FlipProcessor::validEnv(const std::vector<mf::Point>& e) { if (e.size() < 2 || e.size() > 64 || e.front().u != 0 || e.back().u != 1) return false; for (size_t i = 0; i < e.size(); ++i) if (! std::isfinite(e[i].u) || ! std::isfinite(e[i].cents) || std::abs(e[i].cents) > 3600 || (i && e[i].u < e[i - 1].u)) return false; return true; }
+      |                                                                                                      ~~~~~~~~~~~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:53:133: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   53 | bool FlipProcessor::validEnv(const std::vector<mf::Point>& e) { if (e.size() < 2 || e.size() > 64 || e.front().u != 0 || e.back().u != 1) return false; for (size_t i = 0; i < e.size(); ++i) if (! std::isfinite(e[i].u) || ! std::isfinite(e[i].cents) || std::abs(e[i].cents) > 3600 || (i && e[i].u < e[i - 1].u)) return false; return true; }
+      |                                                                                                                          ~~~~~~~~~~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In member function ‘juce::String FlipProcessor::loadFile(const juce::File&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:68:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   68 |     if (r->numChannels == 1) b.copyFrom(1, 0, b, 0, 0, n); mf::Stereo s; s.l.assign(b.getReadPointer(0), b.getReadPointer(0) + n); s.r.assign(b.getReadPointer(1), b.getReadPointer(1) + n); if (b.getMagnitude(0, n) < 1e-5f) return "That file is silent.";
+      |     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:68:60: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   68 |     if (r->numChannels == 1) b.copyFrom(1, 0, b, 0, 0, n); mf::Stereo s; s.l.assign(b.getReadPointer(0), b.getReadPointer(0) + n); s.r.assign(b.getReadPointer(1), b.getReadPointer(1) + n); if (b.getMagnitude(0, n) < 1e-5f) return "That file is silent.";
+      |                                                            ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In member function ‘void FlipProcessor::finishCapture()’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:78:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   78 |     if (! capDone.exchange(false)) return; int n = capLen.load(); const int least = (int) (rate.load() * .01); while (n > least && std::abs(rec.l[(size_t) n - 1]) < 1e-3f && std::abs(rec.r[(size_t) n - 1]) < 1e-3f) --n; if (n < least) return;
+      |     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:78:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   78 |     if (! capDone.exchange(false)) return; int n = capLen.load(); const int least = (int) (rate.load() * .01); while (n > least && std::abs(rec.l[(size_t) n - 1]) < 1e-3f && std::abs(rec.r[(size_t) n - 1]) < 1e-3f) --n; if (n < least) return;
+      |                                            ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In member function ‘virtual void FlipProcessor::run()’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:94:147: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   94 |         const auto p = params(); const double fs = rate.load(); const int v = version.load(), so = solo.load(); const bool all = v != lastV || fs != lastRate || ! same(p, last); if (! all && so == lastSolo) { done = v; wait(25); continue; }
+      |                                                                                                                                                ~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In member function ‘bool FlipProcessor::waitForRender(int)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:107:309: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  107 | bool FlipProcessor::waitForRender(int ms) { wait(60); const auto end = juce::Time::getMillisecondCounter() + (juce::uint32) ms; while (juce::Time::getMillisecondCounter() < end) { const auto s = shown(); if (s && done.load() == version.load() && same(s->p, params()) && s->soloBand == solo.load() && s->r.fs == rate.load()) return true; juce::Thread::sleep(10); } return false; }
+      |                                                                                                                                                                                                                                                                                                             ~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In member function ‘virtual void FlipProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:115:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  115 |     for (int c = getTotalNumInputChannels(); c < ch; ++c) b.clear(c, 0, n); float* L = b.getWritePointer(0); float* R = b.getWritePointer(ch > 1 ? 1 : 0); for (int c = 0; c < ch; ++c) { auto* x = b.getWritePointer(c); for (int i = 0; i < n; ++i) if (! std::isfinite(x[i])) x[i] = 0; }
       |     ^~~
 /home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:115:77: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
   115 |     for (int c = getTotalNumInputChannels(); c < ch; ++c) b.clear(c, 0, n); float* L = b.getWritePointer(0); float* R = b.getWritePointer(ch > 1 ? 1 : 0); for (int c = 0; c < ch; ++c) { auto* x = b.getWritePointer(c); for (int i = 0; i < n; ++i) if (! std::isfinite(x[i])) x[i] = 0; }
@@ -36,38 +68,6 @@ In file included from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce
 /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
   179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
       |                        ^~~~~~~~~~~~~~~
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘kit::Mini* FlipBody::knob(const char*)’:
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:21:17: warning: possibly dangling reference to a temporary [-Wdangling-reference]
-   21 |     const auto& d = ctl::of(id); kit::Fmt f { d.kind == ctl::Pick ? std::function<String(float)>([id = String(id)](float v) { return ctl::list(id)[juce::roundToInt(v)]; }) : std::function<String(float)>(d.show), {} }; auto* k = own(new kit::Mini(ui, par(id), d.label, d.tip, f)); k->setTitle(d.name); k->bipolar = d.min < 0 && d.kind == ctl::Lin; return kn[id] = k;
-      |                 ^
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:21:29: note: ‘const juce::String’ temporary created here
-   21 |     const auto& d = ctl::of(id); kit::Fmt f { d.kind == ctl::Pick ? std::function<String(float)>([id = String(id)](float v) { return ctl::list(id)[juce::roundToInt(v)]; }) : std::function<String(float)>(d.show), {} }; auto* k = own(new kit::Mini(ui, par(id), d.label, d.tip, f)); k->setTitle(d.name); k->bipolar = d.min < 0 && d.kind == ctl::Lin; return kn[id] = k;
-      |                             ^~
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘kit::Drop* FlipBody::drop(const char*)’:
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:23:57: warning: possibly dangling reference to a temporary [-Wdangling-reference]
-   23 | kit::Drop* FlipBody::drop(const char* id) { const auto& d = ctl::of(id); return dr[id] = own(new kit::Drop(ui, par(id), *this, ctl::list(id), d.name, d.tip)); }
-      |                                                         ^
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:23:69: note: ‘const juce::String’ temporary created here
-   23 | kit::Drop* FlipBody::drop(const char* id) { const auto& d = ctl::of(id); return dr[id] = own(new kit::Drop(ui, par(id), *this, ctl::list(id), d.name, d.tip)); }
-      |                                                                     ^~
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘IconBtn* FlipBody::sw(const char*, IconBtn::Icon)’:
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:24:70: warning: possibly dangling reference to a temporary [-Wdangling-reference]
-   24 | IconBtn* FlipBody::sw(const char* id, IconBtn::Icon i) { const auto& d = ctl::of(id); auto* b = own(new IconBtn(ui, i, d.name, d.tip)); b->onClick = [this, id] { toggle(id); }; return on[id] = b; }
-      |                                                                      ^
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:24:82: note: ‘const juce::String’ temporary created here
-   24 | IconBtn* FlipBody::sw(const char* id, IconBtn::Icon i) { const auto& d = ctl::of(id); auto* b = own(new IconBtn(ui, i, d.name, d.tip)); b->onClick = [this, id] { toggle(id); }; return on[id] = b; }
-      |                                                                                  ^~
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In constructor ‘FlipBody::FlipBody(FlipProcessor&)’:
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:41:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   41 |     for (auto* k : { "rtype", "etype", "eqtg", "hps", "p1t", "p2t", "lps", "ptg" }) drop(k); chips = own(new OrderChips(ui, par("order"))); tip(chips, "Effect order", ctl::of("order").tip); mini = own(new EqMini(ui, feed)); mini->onClick = [this] { setView(view == 1 ? 0 : 1); };
-      |     ^~~
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:41:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   41 |     for (auto* k : { "rtype", "etype", "eqtg", "hps", "p1t", "p2t", "lps", "ptg" }) drop(k); chips = own(new OrderChips(ui, par("order"))); tip(chips, "Effect order", ctl::of("order").tip); mini = own(new EqMini(ui, feed)); mini->onClick = [this] { setView(view == 1 ? 0 : 1); };
-      |                                                                                              ^~~~~
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘virtual void FlipBody::timerCallback()’:
-/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:88:49: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-   88 |     const bool fresh = s != feed.s, moved = pos != feed.pos; feed.s = s; feed.pos = pos; feed.par = par; if (p.playing() && s && view == 1 && ! p.sourceOn()) { mf::Stereo w; const auto& o = s->solo.size() ? s->solo : s->r.out; const size_t k = (size_t) (pos * s->r.fs); w.l.assign(4096, 0.f); w.r = w.l; for (size_t i = 0; i < 4096 && k + i < o.size(); ++i) { w.l[i] = o.l[k + i]; w.r[i] = o.r[k + i]; } feed.live = mf::spectrum(w); } else feed.live.clear();
-      |                                             ~~~~^~~~~~~~~~~
 /home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In instantiation of ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&) [with int OS = 4; Buf = std::vector<float, std::allocator<float> >]’:
 /home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:118:39:   required from here
   118 |         if (fs > 80000) oversampled<4>(*x, shape); else oversampled<8>(*x, shape);
@@ -129,23 +129,23 @@ In file included from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce
 [ 70%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
 [ 71%] Linking CXX static library "MeowFlipper_artefacts/Release/libMeow Flipper_SharedCode.a"
 [ 71%] Built target MeowFlipper
-[ 74%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 74%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 72%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 74%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
 [ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
-[ 77%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 77%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
 <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
 <command-line>: note: this is the location of the previous definition
-[ 78%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 80%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 81%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 82%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 84%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 85%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 87%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 78%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 80%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 81%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 82%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 84%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 85%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 87%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
 [ 88%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 90%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
-[ 91%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
-[ 92%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 90%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 91%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 92%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 [ 94%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
 [ 95%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 In file included from /home/runner/work/MeowFlipper/MeowFlipper/src/Processor.h:3,
