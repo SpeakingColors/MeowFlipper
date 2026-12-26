@@ -16,7 +16,7 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (130.7s)
+-- Configuring done (123.1s)
 -- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -29,11 +29,11 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
-  Generating MeowFlipper_artefacts/JuceLibraryCode/MeowFlipper_resources.rc
   Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
-  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
+  Generating MeowFlipper_artefacts/JuceLibraryCode/MeowFlipper_resources.rc
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   Building VST3 manifest helper for MeowFlipper
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   window_test_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\window_test_rc_lib.dir\Release\window_test_rc_lib.lib
   MeowFlipper_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_rc_lib.dir\Release\MeowFlipper_rc_lib.lib
   -- The CXX compiler identification is MSVC 19.52.37032.0
@@ -42,7 +42,7 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (2.0s)
+  -- Configuring done (1.9s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/MeowFlipper/MeowFlipper/build/vst3_helpers/MeowFlipper
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -53,8 +53,8 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
     vst3_helper.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\vst3_helpers\MeowFlipper\vst3_helper.exe
     Building Custom Rule D:/a/MeowFlipper/MeowFlipper/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
-  Generating juce_binarydata_FlipperData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData.h
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/build/_deps/cat_ui-src/CMakeLists.txt
+  Generating juce_binarydata_FlipperData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData.h
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   CatLookAndFeel.cpp
   CatFrame.cpp
@@ -134,8 +134,8 @@ D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_g
   juce_audio_plugin_client_AAX_utils.cpp
   juce_audio_plugin_client_ARA.cpp
   juce_audio_plugin_client_LV2.cpp
-  juce_audio_plugin_client_Standalone.cpp
   juce_audio_plugin_client_Unity.cpp
+  juce_audio_plugin_client_Standalone.cpp
   juce_audio_plugin_client_VST2.cpp
   juce_audio_plugin_client_VST3.cpp
      Creating library D:/a/MeowFlipper/MeowFlipper/build/MeowFlipper_artefacts/Release/VST3/Meow Flipper.lib and object D:/a/MeowFlipper/MeowFlipper/build/MeowFlipper_artefacts/Release/VST3/Meow Flipper.exp
@@ -146,7 +146,6 @@ D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_g
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   engine_test.cpp
-  window_test.cpp
   juce_audio_plugin_client_AAX.cpp
   juce_audio_plugin_client_AAX_utils.cpp
   juce_audio_plugin_client_ARA.cpp
@@ -155,6 +154,7 @@ D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_g
   juce_audio_plugin_client_Unity.cpp
   juce_audio_plugin_client_VST2.cpp
   juce_audio_plugin_client_VST3.cpp
+  window_test.cpp
   engine_test.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\Release\engine_test.exe
   MeowFlipper_Standalone.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_artefacts\Release\Standalone\Meow Flipper.exe
   window_test.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\window_test_artefacts\Release\window_test.exe
