@@ -6,7 +6,7 @@ Free and open source reverse reverb maker for Linux, Windows and macOS (VST3 and
 
 <p align="center"><img src="docs/screenshot.png" width="900" alt="Meow Flipper window"><br><sub>The real plugin window.</sub></p>
 
-**[Download the latest release](https://github.com/SpeakingColors/MeowFlipper/releases)** (test builds: measured, not yet tried in many DAWs). [Manual (PDF)](docs/MeowFlipper-manual.pdf)
+**[Download the latest release](https://github.com/SpeakingColors/MeowFlipper/releases)**. [Manual (PDF)](docs/MeowFlipper-manual.pdf)
 
 ## What it does
 - Reverse reverb from a file you drop in or a sound captured from your track, up to 10 seconds.
