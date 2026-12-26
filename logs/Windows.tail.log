@@ -16,7 +16,7 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (151.2s)
+-- Configuring done (130.7s)
 -- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -29,20 +29,20 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
 
   Checking File Globs
   1>Checking Build System
-  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
   Generating MeowFlipper_artefacts/JuceLibraryCode/MeowFlipper_resources.rc
+  Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   Building VST3 manifest helper for MeowFlipper
-  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
-  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
-  MeowFlipper_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_rc_lib.dir\Release\MeowFlipper_rc_lib.lib
   window_test_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\window_test_rc_lib.dir\Release\window_test_rc_lib.lib
+  MeowFlipper_rc_lib.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_rc_lib.dir\Release\MeowFlipper_rc_lib.lib
   -- The CXX compiler identification is MSVC 19.52.37032.0
   -- Detecting CXX compiler ABI info
   -- Detecting CXX compiler ABI info - done
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (2.3s)
+  -- Configuring done (2.0s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/MeowFlipper/MeowFlipper/build/vst3_helpers/MeowFlipper
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -53,8 +53,8 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
     vst3_helper.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\vst3_helpers\MeowFlipper\vst3_helper.exe
     Building Custom Rule D:/a/MeowFlipper/MeowFlipper/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
-  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/build/_deps/cat_ui-src/CMakeLists.txt
   Generating juce_binarydata_FlipperData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FlipperData/JuceLibraryCode/BinaryData.h
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/build/_deps/cat_ui-src/CMakeLists.txt
   Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
   CatLookAndFeel.cpp
   CatFrame.cpp
@@ -85,118 +85,6 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   juce_gui_extra.cpp
 D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(145,161): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
 D:\a\MeowFlipper\MeowFlipper\src\Processor.cpp(158,144): warning C4996: 'juce::AudioFormat::createWriterFor': Use the function taking an AudioFormatWriterOptions instead. [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112): error C3493: 'TL' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Processor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112):
-      the template instantiation context (the oldest one first) is
-          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(118,25):
-          see reference to function template instantiation or specialization 'void mf::oversampled<4>(mf::Buf &,const std::function<void (double *,int)> &)' being compiled
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,320): error C3493: 'H' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Processor.cpp')
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,321>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Processor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-      'std::array<double,321>::array': no overloaded function could convert all the argument types
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          could be 'std::array<double,321>::array(std::array<double,321> &&)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,321>::array(std::array<double,321> &&)': cannot convert argument 1 from 'int' to 'std::array<double,321> &&'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'std::array<double,321>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          or       'std::array<double,321>::array(const std::array<double,321> &)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,321>::array(const std::array<double,321> &)': cannot convert argument 1 from 'int' to 'const std::array<double,321> &'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'const std::array<double,321>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-          while trying to match the argument list '(int)'
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112): error C3493: 'TL' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Editor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,112):
-      the template instantiation context (the oldest one first) is
-          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(118,25):
-          see reference to function template instantiation or specialization 'void mf::oversampled<4>(mf::Buf &,const std::function<void (double *,int)> &)' being compiled
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,641>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Processor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-      'std::array<double,641>::array': no overloaded function could convert all the argument types
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          could be 'std::array<double,641>::array(std::array<double,641> &&)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,641>::array(std::array<double,641> &&)': cannot convert argument 1 from 'int' to 'std::array<double,641> &&'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'std::array<double,641>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          or       'std::array<double,641>::array(const std::array<double,641> &)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,641>::array(const std::array<double,641> &)': cannot convert argument 1 from 'int' to 'const std::array<double,641> &'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'const std::array<double,641>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-          while trying to match the argument list '(int)'
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,320): error C3493: 'H' cannot be implicitly captured because no default capture mode has been specified [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Editor.cpp')
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,321>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Editor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-      'std::array<double,321>::array': no overloaded function could convert all the argument types
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          could be 'std::array<double,321>::array(std::array<double,321> &&)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,321>::array(std::array<double,321> &&)': cannot convert argument 1 from 'int' to 'std::array<double,321> &&'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'std::array<double,321>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          or       'std::array<double,321>::array(const std::array<double,321> &)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,321>::array(const std::array<double,321> &)': cannot convert argument 1 from 'int' to 'const std::array<double,321> &'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'const std::array<double,321>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-          while trying to match the argument list '(int)'
-  
-D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86): error C2440: 'initializing': cannot convert from 'int' to 'const std::array<double,641>' [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
-  (compiling source file '../src/Editor.cpp')
-      D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-      'std::array<double,641>::array': no overloaded function could convert all the argument types
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          could be 'std::array<double,641>::array(std::array<double,641> &&)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,641>::array(std::array<double,641> &&)': cannot convert argument 1 from 'int' to 'std::array<double,641> &&'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'std::array<double,641>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\array(570,1):
-          or       'std::array<double,641>::array(const std::array<double,641> &)'
-              D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-              'std::array<double,641>::array(const std::array<double,641> &)': cannot convert argument 1 from 'int' to 'const std::array<double,641> &'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Reason: cannot convert from 'int' to 'const std::array<double,641>'
-                  D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,535):
-                  Conversion requires a second user-defined-conversion operator or constructor
-          D:\a\MeowFlipper\MeowFlipper\src\FlipEngine.h(106,86):
-          while trying to match the argument list '(int)'
-  
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         with [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
 C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277,54): warning C4244:         [ [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
@@ -222,8 +110,8 @@ C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025
   juce_gui_basics.cpp
   juce_gui_basics_2.cpp
   juce_gui_basics_3.cpp
-D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basics.cpp(61): warning : This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
   juce_gui_basics_4.cpp
+D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basics.cpp(61): warning : This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper.vcxproj]
   juce_gui_basics_5.cpp
   juce_graphics.cpp
   juce_graphics_Harfbuzz.cpp
@@ -239,3 +127,35 @@ D:\a\MeowFlipper\MeowFlipper\build\_deps\juce-src\modules\juce_gui_basics\juce_g
   juce_audio_formats.cpp
   juce_audio_devices.cpp
   juce_dsp.cpp
+  juce_graphics_Sheenbidi.c
+  MeowFlipper.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_artefacts\Release\Meow Flipper_SharedCode.lib
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
+  juce_audio_plugin_client_AAX.cpp
+  juce_audio_plugin_client_AAX_utils.cpp
+  juce_audio_plugin_client_ARA.cpp
+  juce_audio_plugin_client_LV2.cpp
+  juce_audio_plugin_client_Standalone.cpp
+  juce_audio_plugin_client_Unity.cpp
+  juce_audio_plugin_client_VST2.cpp
+  juce_audio_plugin_client_VST3.cpp
+     Creating library D:/a/MeowFlipper/MeowFlipper/build/MeowFlipper_artefacts/Release/VST3/Meow Flipper.lib and object D:/a/MeowFlipper/MeowFlipper/build/MeowFlipper_artefacts/Release/VST3/Meow Flipper.exp
+  MeowFlipper_VST3.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_artefacts\Release\VST3\Meow Flipper.vst3\Contents\x86_64-win\Meow Flipper.vst3
+  removing moduleinfo.json
+  creating D:/a/MeowFlipper/MeowFlipper/build/MeowFlipper_artefacts/Release/VST3/Meow Flipper.vst3/Contents/Resources/moduleinfo.json
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
+  engine_test.cpp
+  window_test.cpp
+  juce_audio_plugin_client_AAX.cpp
+  juce_audio_plugin_client_AAX_utils.cpp
+  juce_audio_plugin_client_ARA.cpp
+  juce_audio_plugin_client_LV2.cpp
+  juce_audio_plugin_client_Standalone.cpp
+  juce_audio_plugin_client_Unity.cpp
+  juce_audio_plugin_client_VST2.cpp
+  juce_audio_plugin_client_VST3.cpp
+  engine_test.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\Release\engine_test.exe
+  MeowFlipper_Standalone.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\MeowFlipper_artefacts\Release\Standalone\Meow Flipper.exe
+  window_test.vcxproj -> D:\a\MeowFlipper\MeowFlipper\build\window_test_artefacts\Release\window_test.exe
+  Building Custom Rule D:/a/MeowFlipper/MeowFlipper/CMakeLists.txt
