@@ -1,0 +1,400 @@
+      |     ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:115:77: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  115 |     for (int c = getTotalNumInputChannels(); c < ch; ++c) b.clear(c, 0, n); float* L = b.getWritePointer(0); float* R = b.getWritePointer(ch > 1 ? 1 : 0); for (int c = 0; c < ch; ++c) { auto* x = b.getWritePointer(c); for (int i = 0; i < n; ++i) if (! std::isfinite(x[i])) x[i] = 0; }
+      |                                                                             ^~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:134:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  134 |         if (k >= s->r.hit && k - s->r.hit < s->src.size()) pi = juce::jmax(pi, std::abs(s->src.l[k - s->r.hit])); L[i] += l * gain; if (ch > 1) R[i] += r * gain; at += 1;
+      |         ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:134:115: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  134 |         if (k >= s->r.hit && k - s->r.hit < s->src.size()) pi = juce::jmax(pi, std::abs(s->src.l[k - s->r.hit])); L[i] += l * gain; if (ch > 1) R[i] += r * gain; at += 1;
+      |                                                                                                                   ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:136:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  136 |     for (int i = 0; i < n; ++i) po = juce::jmax(po, std::abs(L[i]), std::abs(R[i])); pos = at / (double) sr;
+      |     ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:136:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  136 |     for (int i = 0; i < n; ++i) po = juce::jmax(po, std::abs(L[i]), std::abs(R[i])); pos = at / (double) sr;
+      |                                                                                      ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:137:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  137 |     if (pi > peakIn.load()) peakIn = pi; if (po > peakOut.load()) peakOut = po;
+      |     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:137:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  137 |     if (pi > peakIn.load()) peakIn = pi; if (po > peakOut.load()) peakOut = po;
+      |                                          ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In member function ‘juce::File FlipProcessor::writeWav()’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:145:176: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+  145 |     juce::MemoryBlock m; { auto o = std::make_unique<juce::MemoryOutputStream>(m, false); juce::WavAudioFormat w; std::unique_ptr<juce::AudioFormatWriter> wr(w.createWriterFor(o.get(), s->r.fs, 2, 24, {}, 0)); if (! wr) return {}; o.release(); if (! wr->writeFromAudioSampleBuffer(b, 0, n)) return {}; }
+      |                                                                                                                                                               ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:68:
+/home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp: In member function ‘virtual void FlipProcessor::getStateInformation(juce::MemoryBlock&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.cpp:158:159: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+  158 |         { auto o = std::make_unique<juce::MemoryOutputStream>(d, false); juce::FlacAudioFormat f; std::unique_ptr<juce::AudioFormatWriter> w(f.createWriterFor(o.get(), sr, 2, 24, {}, 5)); if (w) { o.release(); w->writeFromAudioSampleBuffer(b, 0, n); } } t.setProperty("sound", d.toBase64Encoding(), nullptr);
+      |                                                                                                                                              ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘kit::Mini* FlipBody::knob(const char*)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:21:17: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   21 |     const auto& d = ctl::of(id); kit::Fmt f { d.kind == ctl::Pick ? std::function<String(float)>([id = String(id)](float v) { return ctl::list(id)[juce::roundToInt(v)]; }) : std::function<String(float)>(d.show), {} }; auto* k = own(new kit::Mini(ui, par(id), d.label, d.tip, f)); k->setTitle(d.name); k->bipolar = d.min < 0 && d.kind == ctl::Lin; return kn[id] = k;
+      |                 ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:21:29: note: ‘const juce::String’ temporary created here
+   21 |     const auto& d = ctl::of(id); kit::Fmt f { d.kind == ctl::Pick ? std::function<String(float)>([id = String(id)](float v) { return ctl::list(id)[juce::roundToInt(v)]; }) : std::function<String(float)>(d.show), {} }; auto* k = own(new kit::Mini(ui, par(id), d.label, d.tip, f)); k->setTitle(d.name); k->bipolar = d.min < 0 && d.kind == ctl::Lin; return kn[id] = k;
+      |                             ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘kit::Drop* FlipBody::drop(const char*)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:23:57: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   23 | kit::Drop* FlipBody::drop(const char* id) { const auto& d = ctl::of(id); return dr[id] = own(new kit::Drop(ui, par(id), *this, ctl::list(id), d.name, d.tip)); }
+      |                                                         ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:23:69: note: ‘const juce::String’ temporary created here
+   23 | kit::Drop* FlipBody::drop(const char* id) { const auto& d = ctl::of(id); return dr[id] = own(new kit::Drop(ui, par(id), *this, ctl::list(id), d.name, d.tip)); }
+      |                                                                     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘IconBtn* FlipBody::sw(const char*, IconBtn::Icon)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:24:70: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   24 | IconBtn* FlipBody::sw(const char* id, IconBtn::Icon i) { const auto& d = ctl::of(id); auto* b = own(new IconBtn(ui, i, d.name, d.tip)); b->onClick = [this, id] { toggle(id); }; return on[id] = b; }
+      |                                                                      ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:24:82: note: ‘const juce::String’ temporary created here
+   24 | IconBtn* FlipBody::sw(const char* id, IconBtn::Icon i) { const auto& d = ctl::of(id); auto* b = own(new IconBtn(ui, i, d.name, d.tip)); b->onClick = [this, id] { toggle(id); }; return on[id] = b; }
+      |                                                                                  ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In constructor ‘FlipBody::FlipBody(FlipProcessor&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:41:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   41 |     for (auto* k : { "rtype", "etype", "eqtg", "hps", "p1t", "p2t", "lps", "ptg" }) drop(k); chips = own(new OrderChips(ui, par("order"))); tip(chips, "Effect order", ctl::of("order").tip); mini = own(new EqMini(ui, feed)); mini->onClick = [this] { setView(view == 1 ? 0 : 1); };
+      |     ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:41:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   41 |     for (auto* k : { "rtype", "etype", "eqtg", "hps", "p1t", "p2t", "lps", "ptg" }) drop(k); chips = own(new OrderChips(ui, par("order"))); tip(chips, "Effect order", ctl::of("order").tip); mini = own(new EqMini(ui, feed)); mini->onClick = [this] { setView(view == 1 ? 0 : 1); };
+      |                                                                                              ^~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp: In member function ‘virtual void FlipBody::timerCallback()’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Editor.cpp:88:49: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   88 |     const bool fresh = s != feed.s, moved = pos != feed.pos; feed.s = s; feed.pos = pos; feed.par = par; if (p.playing() && s && view == 1 && ! p.sourceOn()) { mf::Stereo w; const auto& o = s->solo.size() ? s->solo : s->r.out; const size_t k = (size_t) (pos * s->r.fs); w.l.assign(4096, 0.f); w.r = w.l; for (size_t i = 0; i < 4096 && k + i < o.size(); ++i) { w.l[i] = o.l[k + i]; w.r[i] = o.r[k + i]; } feed.live = mf::spectrum(w); } else feed.live.clear();
+      |                                             ~~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In instantiation of ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&) [with int OS = 4; Buf = std::vector<float, std::allocator<float> >]’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:118:39:   required from here
+  118 |         if (fs > 80000) oversampled<4>(*x, shape); else oversampled<8>(*x, shape);
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In instantiation of ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&) [with int OS = 4; Buf = std::vector<float, std::allocator<float> >]’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:118:39:   required from here
+  118 |         if (fs > 80000) oversampled<4>(*x, shape); else oversampled<8>(*x, shape);
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In instantiation of ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&) [with int OS = 8; Buf = std::vector<float, std::allocator<float> >]’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:118:71:   required from here
+  118 |         if (fs > 80000) oversampled<4>(*x, shape); else oversampled<8>(*x, shape);
+      |                                                         ~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In instantiation of ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&) [with int OS = 8; Buf = std::vector<float, std::allocator<float> >]’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:118:71:   required from here
+  118 |         if (fs > 80000) oversampled<4>(*x, shape); else oversampled<8>(*x, shape);
+      |                                                         ~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~^~~~
+[ 42%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:108,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_core/juce_core.h:215,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+/home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:292:38: note: ‘#pragma message: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored’
+  292 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: note: in expansion of macro ‘JUCE_COMPILER_WARNING’
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^~~~~~~~~~~~~~~~~~~~~
+[ 44%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[ 45%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 47%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 48%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 50%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+[ 51%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 52%] Building C object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 54%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+[ 55%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+[ 57%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 58%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+[ 60%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.cpp.o
+[ 61%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 62%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 64%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+[ 65%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.cpp.o
+[ 67%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.cpp.o
+[ 68%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.cpp.o
+[ 70%] Building CXX object CMakeFiles/MeowFlipper.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
+[ 71%] Linking CXX static library "MeowFlipper_artefacts/Release/libMeow Flipper_SharedCode.a"
+[ 71%] Built target MeowFlipper
+[ 74%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 74%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 77%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+<command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+<command-line>: note: this is the location of the previous definition
+[ 78%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 80%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 81%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 82%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 84%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 85%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 87%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 88%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 90%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 91%] Building CXX object CMakeFiles/MeowFlipper_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 92%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 94%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 95%] Building CXX object CMakeFiles/MeowFlipper_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/src/Processor.h:3,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:3:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In function ‘std::vector<mf::Bq> mf::butter(bool, double, int, double)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:47:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   47 |     for (int k = 1; k <= n / 2; ++k) o.push_back(biquad(hp ? Ft::HP : Ft::LP, f, 0, 1 / (2 * std::sin((2 * k - 1) * kPi / (2 * n))), fs)); return o;
+      |     ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:47:140: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   47 |     for (int k = 1; k <= n / 2; ++k) o.push_back(biquad(hp ? Ft::HP : Ft::LP, f, 0, 1 / (2 * std::sin((2 * k - 1) * kPi / (2 * n))), fs)); return o;
+      |                                                                                                                                            ^~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In function ‘std::vector<mf::Bq> mf::bandSections(const Params&, int, double)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:53:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   53 |     if (b == 0) return p.hpf > 21 ? butter(true, p.hpf, kSlopeOrd[std::clamp(p.hps, 0, 5)], fs) : std::vector<Bq> {}; if (b == 3) return p.lpf < 19900 ? butter(false, p.lpf, kSlopeOrd[std::clamp(p.lps, 0, 5)], fs) : std::vector<Bq> {};
+      |     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:53:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   53 |     if (b == 0) return p.hpf > 21 ? butter(true, p.hpf, kSlopeOrd[std::clamp(p.hps, 0, 5)], fs) : std::vector<Bq> {}; if (b == 3) return p.lpf < 19900 ? butter(false, p.lpf, kSlopeOrd[std::clamp(p.lps, 0, 5)], fs) : std::vector<Bq> {};
+      |                                                                                                                       ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In function ‘mf::Stereo mf::echo(const Stereo&, double, double, double, size_t, int, double)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:98:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   98 |         if (++wp >= SZ) wp = 0; o.l[i] = (float) (xl * (1 - mix * .5) + yl * mix); o.r[i] = (float) (xr * (1 - mix * .5) + yr * mix);
+      |         ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:98:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   98 |         if (++wp >= SZ) wp = 0; o.l[i] = (float) (xl * (1 - mix * .5) + yl * mix); o.r[i] = (float) (xr * (1 - mix * .5) + yr * mix);
+      |                                 ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In function ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:82: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                  ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In lambda function:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:114: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                  ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In function ‘std::vector<float, std::allocator<float> > mf::spectrum(const Stereo&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:173:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  173 |     if (! used) return {}; std::vector<float> o((size_t) n / 2); for (int i = 0; i < n / 2; ++i) o[(size_t) i] = (float) (10 * std::log10(acc[(size_t) i] / used / (n * (double) n / 16) + 1e-12)); return o;
+      |     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:173:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  173 |     if (! used) return {}; std::vector<float> o((size_t) n / 2); for (int i = 0; i < n / 2; ++i) o[(size_t) i] = (float) (10 * std::log10(acc[(size_t) i] / used / (n * (double) n / 16) + 1e-12)); return o;
+      |                            ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In function ‘mf::Buf mf::resampled(const Buf&, double, double)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:204:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  204 |     if (std::abs(from - to) < .5 || x.empty()) return x; const double r = from / to, c = std::max(1., r); const int R = 24; Buf y((size_t) std::max(1., std::floor((double) x.size() / r)));
+      |     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:204:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  204 |     if (std::abs(from - to) < .5 || x.empty()) return x; const double r = from / to, c = std::max(1., r); const int R = 24; Buf y((size_t) std::max(1., std::floor((double) x.size() / r)));
+      |                                                          ^~~~~
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/src/Processor.h:4:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h: In member function ‘virtual void kit::ValueCtl::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:77:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   77 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
+      |                                                                                                                                  ~~~~~~~~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h: In member function ‘virtual void kit::Dialog::paint(juce::Graphics&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:219:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  219 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |             ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:219:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  219 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |                                             ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h: In member function ‘virtual void kit::Drop::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:274:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  274 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
+      |                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h: In member function ‘void kit::Presets::load(int)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:305:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  305 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |         ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:305:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  305 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |                                   ^~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:306:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  306 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
+      |                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~^~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:307:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  307 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |         ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:307:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  307 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |                                          ^~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h: In member function ‘bool kit::Presets::parse(const juce::String&, P&) const’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:320:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  320 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |         ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Kit.h:320:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  320 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:69,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/src/Processor.h:2:
+/home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/MeowFlipper/MeowFlipper/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Processor.h:13:88: note:   by ‘virtual void FlipProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   13 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |                                                                                        ^~~~~~~~~~~~
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/src/Views.h:2,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/src/Editor.h:2,
+                 from /home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:4:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Controls.h: In function ‘const juce::StringArray& ctl::list(const juce::String&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Controls.h:15:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   15 |     if (id == "tnote") return len; if (id == "dnote") return note; if (id == "rtype") return rev; if (id == "etype") return ec; if (id == "order") return ord; if (id == "ptg" || id == "eqtg") return tg; if (id == "p1t" || id == "p2t") return sh; if (id == "hps" || id == "lps") return sl; if (id == "tsync" || id == "dsync") return sy; return on;
+      |     ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Controls.h:15:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   15 |     if (id == "tnote") return len; if (id == "dnote") return note; if (id == "rtype") return rev; if (id == "etype") return ec; if (id == "order") return ord; if (id == "ptg" || id == "eqtg") return tg; if (id == "p1t" || id == "p2t") return sh; if (id == "hps" || id == "lps") return sl; if (id == "tsync" || id == "dsync") return sy; return on;
+      |                                    ^~
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/src/Views.h:4:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Shell.h:23:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true;
+      |         ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Shell.h:23:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true;
+      |                                                                                                                ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Shell.h:40:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   40 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/MeowFlipper/MeowFlipper/src/kit/Shell.h:40:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   40 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Views.h: In member function ‘virtual void EqView::paint(juce::Graphics&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Views.h:88:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   88 |         for (int b = 0; b < 4; ++b) if (mf::bandOn(f.par, b)) { g.setColour(col(L, b).withAlpha(.45f)); curve(mf::bandSections(f.par, b, fs), 1); } g.setColour(L.tx); curve(mf::eqSections(f.par, fs), 2);
+      |         ^~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/Views.h:88:149: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   88 |         for (int b = 0; b < 4; ++b) if (mf::bandOn(f.par, b)) { g.setColour(col(L, b).withAlpha(.45f)); curve(mf::bandSections(f.par, b, fs), 1); } g.setColour(L.tx); curve(mf::eqSections(f.par, fs), 2);
+      |                                                                                                                                                     ^
+/home/runner/work/MeowFlipper/MeowFlipper/src/Views.h: In member function ‘virtual void EqView::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/Views.h:95:146: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   95 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { const int b = near(e, 40); if (b < 0 || w.deltaY == 0) return; const bool up = w.deltaY > 0; if (b == 0) one("hps", (float) juce::jlimit(0, 5, f.par.hps + (up ? 1 : -1))); else if (b == 3) one("lps", (float) juce::jlimit(0, 5, f.par.lps + (up ? 1 : -1))); else one(bandId(b, "q"), juce::jlimit(.3f, 10.f, (float) (b == 1 ? f.par.p1q : f.par.p2q) * (up ? 1.12f : 1 / 1.12f))); }
+      |                                                                                                                                         ~~~~~~~~~^~~~
+In file included from /home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:5:
+/home/runner/work/MeowFlipper/MeowFlipper/tests/kit_tour.h: In lambda function:
+/home/runner/work/MeowFlipper/MeowFlipper/tests/kit_tour.h:13:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |             ^~
+/home/runner/work/MeowFlipper/MeowFlipper/tests/kit_tour.h:13:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |                                                                                      ^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp: In member function ‘virtual void Run::timerCallback()’:
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:26:132: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   26 |         if (s == 22) { preset("Bar Sync Swell"); body.setView(0); p.waitForRender(10000); const auto r = p.shown(); check(r->p.bpm == 150 && std::abs((double) r->r.hit / 48000 - 1.6) < .0001, "one bar at 150 BPM from the host: the hit is at " + juce::String((double) r->r.hit / 48000, 4) + " s"); } if (s == 24) shot("sync");
+      |                                                                                                                           ~~~~~~~~~^~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:28:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   28 |         if (s == 32) click("Guide"); if (s == 34) { shot("guide"); click("Close"); } if (s == 36) click("Settings"); if (s == 38) { shot("settings"); click("Close"); } if (s == 40) click("About & Support"); if (s == 42) { shot("about"); click("Close"); } if (s == 44) click("Preset list"); if (s == 46) { shot("menu"); for (auto* c : juce::Array<juce::Component*>(body.getChildren())) if (auto* m = dynamic_cast<kit::Menu*>(c)) m->close(); }
+      |         ^~
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:28:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   28 |         if (s == 32) click("Guide"); if (s == 34) { shot("guide"); click("Close"); } if (s == 36) click("Settings"); if (s == 38) { shot("settings"); click("Close"); } if (s == 40) click("About & Support"); if (s == 42) { shot("about"); click("Close"); } if (s == 44) click("Preset list"); if (s == 46) { shot("menu"); for (auto* c : juce::Array<juce::Component*>(body.getChildren())) if (auto* m = dynamic_cast<kit::Menu*>(c)) m->close(); }
+      |                                      ^~
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:32:763: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   32 | p.useTest(3); preset("Swell Only (no dry)"); p.waitForRender(10000); auto steps = [&] { const auto q = p.shown(); float m = 0; const auto& o = q->r.out.l; for (size_t i = 1; i < o.size(); ++i) m = juce::jmax(m, std::abs(o[i] - o[i - 1])); return m; }; const float natural = steps(); p.seek((double) p.shown()->r.hit / 48000 - .35); play(.05); top = 0; jump = 0; p.play(true); play(.05); for (float w : { -3.f, 2.f, -8.f }) { set("wet", w); p.waitForRender(10000); play(.04); } p.play(false); play(.05); check(top > .1f && jump < natural * 1.7f + .02f, "no click when new renders take over in the loud part (largest step " + juce::String(jump, 3) + ", in the sound itself " + juce::String(natural, 3) + ")"); set("wet", 0); play(.1); top = 0; play(.1); check(top == 0, "silent after Stop"); set("gout", 0);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ~~~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:33:128: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   33 |             heard.clear(); play(.2, tone); bool same = true; for (size_t i = 0; i < heard.size(); ++i) same = same && heard[i] == tone((double) i / 48000); check(same, "your track passes through untouched when nothing plays");
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:40:130: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   40 |             std::unique_ptr<juce::AudioFormatReader> rd(FlipProcessor::formats().createReaderFor(h)); check(rd && rd->sampleRate == 48000 && rd->numChannels == 2 && rd->lengthInSamples == (juce::int64) p.shown()->r.out.size(), "the wav is stereo, 48 kHz, full length");
+      |                                                                                                                   ~~~~~~~~~~~~~~~^~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:44:255: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   44 |         if (s == 58) { p.setEnv({ { 0, 1200 }, { 1, 0 } }); check(p.presets.modified(), "a changed preset is marked"); check(p.presets.save("Test one") && ! p.presets.modified(), "own preset saved"); preset("Classic Snare Swell"); check(p.env()[0].cents == 0, "factory preset has a flat line"); preset("Test one"); check(p.env()[0].cents == 1200, "own preset brings the pitch line back"); const auto t = p.presets.text("x"); check(p.presets.importText(t), "export and import"); check(! p.presets.importText("{\"params\":{\"tail\":\"abc\"}}") && ! p.presets.importText("nonsense"), "bad preset text is refused"); for (auto& f : p.presets.dir().findChildFiles(juce::File::findFiles, false, "*.json")) f.deleteFile(); p.presets.rescan(); }
+/home/runner/work/MeowFlipper/MeowFlipper/tests/window_test.cpp:44:339: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   44 |         if (s == 58) { p.setEnv({ { 0, 1200 }, { 1, 0 } }); check(p.presets.modified(), "a changed preset is marked"); check(p.presets.save("Test one") && ! p.presets.modified(), "own preset saved"); preset("Classic Snare Swell"); check(p.env()[0].cents == 0, "factory preset has a flat line"); preset("Test one"); check(p.env()[0].cents == 1200, "own preset brings the pitch line back"); const auto t = p.presets.text("x"); check(p.presets.importText(t), "export and import"); check(! p.presets.importText("{\"params\":{\"tail\":\"abc\"}}") && ! p.presets.importText("nonsense"), "bad preset text is refused"); for (auto& f : p.presets.dir().findChildFiles(juce::File::findFiles, false, "*.json")) f.deleteFile(); p.presets.rescan(); }
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In instantiation of ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&) [with int OS = 4; Buf = std::vector<float, std::allocator<float> >]’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:118:39:   required from here
+  118 |         if (fs > 80000) oversampled<4>(*x, shape); else oversampled<8>(*x, shape);
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~^~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h: In instantiation of ‘void mf::oversampled(Buf&, const std::function<void(double*, int)>&) [with int OS = 8; Buf = std::vector<float, std::allocator<float> >]’:
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:118:71:   required from here
+  118 |         if (fs > 80000) oversampled<4>(*x, shape); else oversampled<8>(*x, shape);
+      |                                                         ~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/MeowFlipper/MeowFlipper/src/FlipEngine.h:106:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     constexpr int H = 40, TL = 2 * H * OS + 1; static const std::array<double, TL> f = [] { std::array<double, TL> v {}; double s = 0; auto i0 = [](double z) { double a = 1, t = 1; for (int k = 1; k < 30; ++k) { t *= z / (2 * k) * z / (2 * k); a += t; } return a; }; for (int i = 0; i < TL; ++i) { const double d = i - H * OS, r = d / (H * OS + 1), c = .5 / OS; v[(size_t) i] = (d == 0 ? 2 * c : std::sin(2 * kPi * c * d) / (kPi * d)) * i0(8 * std::sqrt(1 - r * r)) / i0(8); s += v[(size_t) i]; } for (auto& q : v) q /= s; return v; }();
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~^~~~
+[ 97%] Linking CXX executable "MeowFlipper_artefacts/Release/Standalone/Meow Flipper"
+[ 97%] Built target MeowFlipper_Standalone
+[ 98%] Linking CXX executable window_test_artefacts/Release/window_test
+[ 98%] Built target window_test
+[100%] Linking CXX shared module "MeowFlipper_artefacts/Release/VST3/Meow Flipper.vst3/Contents/x86_64-linux/Meow Flipper.so"
+removing moduleinfo.json
+creating /home/runner/work/MeowFlipper/MeowFlipper/build/MeowFlipper_artefacts/Release/VST3/Meow Flipper.vst3/Contents/Resources/moduleinfo.json
+[100%] Built target MeowFlipper_VST3
+ok:   first render is ready
+ok:   one bar at 150 BPM from the host: the hit is at 1.6000 s
+ok:   button Guide
+ok:   button Close
+ok:   button Settings
+ok:   button Close
+ok:   button About & Support
+ok:   button Close
+ok:   button Preset list
+ok:   button Play
+ok:   it plays to the end and stops
+ok:   what you hear is the render, sample for sample (starts after 0 samples)
+ok:   no click when new renders take over in the loud part (largest step 0.049, in the sound itself 0.495)
+ok:   silent after Stop
+ok:   your track passes through untouched when nothing plays
+ok:   button Capture
+ok:   capture waits for sound
+ok:   and stops by itself after a silence
+ok:   captured 0.80 s
+ok:   the capture is the sound that played
+ok:   wav to drag out: Captured_reverse_reverb.wav, the same sound makes no second file
+ok:   a changed sound gets a new file, the first one stays: Captured_reverse_reverb_2.wav
+ok:   the wav is stereo, 48 kHz, full length
+ok:   a saved project comes back with your sound, pitch line and the same result (difference 0.000616, 31 KB)
+ok:   a wav loads
+ok:   a broken file gives a message
+ok:   changing preset keeps your own sound
+ok:   a changed preset is marked
+ok:   own preset saved
+ok:   factory preset has a flat line
+ok:   own preset brings the pitch line back
+ok:   export and import
+ok:   bad preset text is refused
+ok:   preset Classic Snare Swell, peak -1.9 dB, 2.81 s
+ok:   preset Short Tight Rush, peak -1.2 dB, 1.20 s
+ok:   preset Big Vocal Rush, peak -3.8 dB, 5.64 s
+ok:   preset Hardstyle Reverse Rush, peak -2.9 dB, 1.97 s
+ok:   preset Dirty Fuzz Rise, peak -3.3 dB, 4.10 s
+ok:   preset Echo Chase, peak -4.3 dB, 4.64 s
+ok:   preset Echo First Wash, peak -4.2 dB, 4.57 s
+ok:   preset Shimmer Vocal Rise, peak -4.9 dB, 5.12 s
+ok:   preset Plate Snare Suck, peak -1.5 dB, 2.18 s
+ok:   preset Lexicat Clap Bloom, peak -2.0 dB, 3.60 s
+ok:   preset Tape Echo Swell, peak -3.5 dB, 5.72 s
+ok:   preset Room Kick Rush, peak -1.4 dB, 1.45 s
+ok:   preset Bar Sync Swell, peak -1.9 dB, 2.10 s
+ok:   preset Pitch Dive Rise, peak -2.0 dB, 4.05 s
+ok:   preset Swell Only (no dry), peak -6.7 dB, 3.23 s
+ok:   button Back
+ok:   button Stop
+ok:   button Wave
+ok:   button EQ
+ok:   button Pitch
+ok:   button Flat
+ok:   button Wave
+ok:   button Solo HP
+ok:   button Solo HP
+ok:   button Echo sync
+ok:   button Echo sync
+ok:   button Peak 1 on
+ok:   button Peak 1 on
+ok:   button Source
+ok:   button Result
+all passed
